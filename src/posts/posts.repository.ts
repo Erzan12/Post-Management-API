@@ -14,4 +14,14 @@ export class PostsRepository {
             where: {id, deletedAt: null}
         })
     }
+
+    publish(id: string) {
+        return this.prisma.post.update({
+            where: { id },
+            data: {
+                status: "PUBLISHED",
+                publishedAt: new Date()
+            }
+        })
+    }
 }
