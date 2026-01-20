@@ -9,10 +9,11 @@ import { UsersModule } from './users/users.module';
 import { PostsModule } from './posts/posts.module';
 import { CommentsModule } from './comments/comments.module';
 import { TagsModule } from './tags/tags.module';
+import { UsersRepository } from './users/users.repository';
 
 @Module({
   imports: [PrismaModule, AuthModule, UsersModule, PostsModule, CommentsModule, TagsModule],
   controllers: [AppController, UsersController],
-  providers: [AppService, UsersService],
+  providers: [AppService, UsersService, UsersRepository],
 })
 export class AppModule {}
