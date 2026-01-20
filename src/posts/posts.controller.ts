@@ -1,4 +1,4 @@
-import { Body, Controller, Param, Patch, Post, UseGuards } from "@nestjs/common";
+import { Body, Controller, Param, Patch, Post, Get, UseGuards } from "@nestjs/common";
 import { PostsService } from "./posts.service";
 import { JwtAuthGuard } from "../common/guards/jwt-auth.guard"
 import { CreatePostDto } from "./dto/create-post.dto"
@@ -18,5 +18,17 @@ export class PostsController {
     @Patch(":id/publish")
     publish(@Param("id") id: string, @User("id") userId: string) {
         return this.postsService.publish(id, userId)
+    }
+
+    @UseGuards(JwtAuthGuard)
+    @Get(":id")
+    findById(@Param("id") id: string) {
+        return this.postsService.findById(id)
+    }
+
+    @Get("me")
+    @UseGuards(JwtAuthGuard)
+    findByAuthor(@User("id") userId: string) {
+        return this.postsService.findByAuthor(userId)
     }
 }

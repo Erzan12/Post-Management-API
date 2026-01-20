@@ -11,7 +11,7 @@ export class PostsRepository {
 
     findById(id: string) {
         return this.prisma.post.findFirst({
-            where: {id, deletedAt: null}
+            where: { id, deletedAt: null }
         })
     }
 
@@ -21,6 +21,18 @@ export class PostsRepository {
             data: {
                 status: "PUBLISHED",
                 publishedAt: new Date()
+            }
+        })
+    }
+
+    findByAuthor(authorId: string) {
+        return this.prisma.post.findMany({
+            where: {
+            authorId,
+            deletedAt: null
+            },
+            orderBy: {
+            createdAt: "desc"
             }
         })
     }
